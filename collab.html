@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RFG — Collaboration Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { rfgPurple:'#6D28D9', rfgOrange:'#F97316', rfgInk:'#111827' },
+      boxShadow:{ soft:'0 10px 30px rgba(17,24,39,0.08)' }
+    }}}
+  </script>
+</head>
+
+<body class="bg-white text-rfgInk">
+  <div class="max-w-xl mx-auto px-4 py-10">
+    <!-- BACK BUTTON (FIXED) -->
+    <a href="../" class="text-sm text-gray-600 hover:text-rfgPurple">
+  ← Back to Landing
+</a>
+
+    <h1 class="mt-4 text-3xl font-black text-rfgPurple">Request Collaboration</h1>
+    <p class="mt-2 text-gray-600">
+      Isi form ini, lalu otomatis diarahkan ke WhatsApp admin RFG.
+    </p>
+
+    <div class="mt-6 rounded-3xl bg-white shadow-soft border border-gray-100 p-6">
+      <form id="collabForm" class="space-y-4">
+        <div>
+          <label class="text-sm font-semibold">Nama / Brand</label>
+          <input id="brand"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple"
+            required />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Kontak (WA / IG / Email)</label>
+          <input id="contact"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple"
+            required />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Rencana Tanggal</label>
+          <input id="date" type="date"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple"
+            required />
+          <p class="text-xs text-gray-500 mt-1">
+            Prioritas kolaborasi: hari Jumat.
+          </p>
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Deskripsi Kolaborasi</label>
+          <textarea id="desc" rows="4"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple"
+            placeholder="Contoh: sponsor event, campaign konten, dll"
+            required></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95">
+          Kirim via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_WA = "6281234567890"; // GANTI & SAMAKAN dengan app.js
+
+    function toWhatsApp(phoneNumber, message) {
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("collabForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const brand = document.getElementById("brand").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const date = document.getElementById("date").value;
+      const desc = document.getElementById("desc").value.trim();
+
+      const msg =
+`Halo Admin RFG, saya ingin kolaborasi.
+
+Nama/Brand: ${brand}
+Kontak: ${contact}
+Rencana Tanggal: ${date}
+Deskripsi:
+${desc}`;
+
+      toWhatsApp(ADMIN_WA, msg);
+    });
+  </script>
+</body>
+</html>

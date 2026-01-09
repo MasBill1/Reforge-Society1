@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reforge Society (RFG) — Landing Page</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rfgPurple: '#6D28D9',
+            rfgOrange: '#F97316',
+            rfgInk: '#111827'
+          },
+          boxShadow: { soft: '0 10px 30px rgba(17,24,39,0.08)' }
+        }
+      }
+    }
+  </script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+  <!-- FullCalendar -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css"/>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .fc-daygrid-day.rfg-friday { background: rgba(249, 115, 22, 0.10); }
+    .rfg-focus-ring:focus { outline: 3px solid rgba(249,115,22,.45); outline-offset: 2px; }
+
+    /* FullCalendar compact */
+    .fc .fc-toolbar-title{
+      font-size: 1.05rem !important;
+      font-weight: 800 !important;
+    }
+    .fc .fc-button{
+      padding: .35rem .55rem !important;
+      font-size: .78rem !important;
+      line-height: 1 !important;
+      border-radius: .75rem !important;
+    }
+    .fc .fc-button .fc-icon{ font-size: .95rem !important; }
+    .fc .fc-daygrid-day-number{
+      font-size: .8rem !important;
+      padding: .35rem !important;
+    }
+    .fc .fc-event-title{ font-size: .78rem !important; }
+
+    @media (max-width: 640px){
+      .fc .fc-toolbar-title{ font-size: .95rem !important; }
+      .fc .fc-button{ padding: .3rem .45rem !important; font-size: .72rem !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-rfgInk">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 rounded-xl bg-rfgPurple/10 items-center justify-center">
+          <span class="text-rfgPurple font-black">R</span>
+        </span>
+        <div class="leading-tight">
+          <p class="font-extrabold text-sm sm:text-base">Reforge Society</p>
+          <p class="text-xs text-gray-500 -mt-0.5">RFG Community</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600">
+        <a class="hover:text-rfgPurple" href="#about">About</a>
+        <a class="hover:text-rfgPurple" href="#join">How to Join</a>
+        <a class="hover:text-rfgPurple" href="#gallery">Gallery</a>
+        <a class="hover:text-rfgPurple" href="#calendar">Calendar</a>
+        <a class="hover:text-rfgPurple" href="#awards">Awards</a>
+        <a class="hover:text-rfgPurple" href="#products">Products</a>
+
+        <!-- Admin Access -> WhatsApp (GANTI NOMOR) -->
+        <a
+          class="hover:text-rfgPurple font-semibold"
+          target="_blank"
+          rel="noopener"
+          href="https://wa.me/6281234567890?text=Halo%20Admin%20RFG%2C%20saya%20mau%20akses%20admin%20dashboard%20untuk%20update%20konten.%0A%0ANama%3A%20____%0ARole%3A%20____%0AAlasan%3A%20____"
+          aria-label="Admin Access WhatsApp"
+        >
+          Admin Access
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#requirements" class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95 rfg-focus-ring">
+          Persyaratan Join
+        </a>
+
+        <!-- Admin Access (mobile) -->
+        <a
+          class="md:hidden inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgPurple text-gray-700 rfg-focus-ring"
+          target="_blank"
+          rel="noopener"
+          href="https://wa.me/6281234567890?text=Halo%20Admin%20RFG%2C%20saya%20mau%20akses%20admin%20dashboard%20untuk%20update%20konten.%0A%0ANama%3A%20____%0ARole%3A%20____%0AAlasan%3A%20____"
+          aria-label="Admin Access WhatsApp"
+        >
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="h-full w-full bg-gradient-to-br from-rfgPurple/12 via-white to-rfgOrange/12"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full bg-rfgOrange/10 px-4 py-2 text-sm font-semibold text-rfgOrange"
+             data-aos="fade-down" data-aos-duration="700">
+            <span class="h-2 w-2 rounded-full bg-rfgOrange"></span>
+            Gaming & Creative Community
+          </p>
+
+          <h1 id="heroTitle" class="mt-5 text-4xl sm:text-5xl font-black tracking-tight"
+              data-aos="fade-up" data-aos-duration="800">
+            Welcome to <span class="text-rfgPurple">Reforge Society</span>
+          </h1>
+
+          <p class="mt-4 text-gray-600 leading-relaxed max-w-xl"
+             data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
+            Reforge adalah komunitas gaming dan kreatif yang fokus pada penyelenggaraan event, program penghargaan, serta layanan jasa. Dengan pendekatan yang menyenangkan. kami membuka ruang kolaborasi bagi brand, partner, dan talenta kreatif.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+            <!-- UBAH: Join pindah halaman -->
+            <a href="./join.html" class="rounded-xl px-5 py-3 font-semibold bg-rfgPurple text-white shadow-soft hover:opacity-95 rfg-focus-ring">
+              Join Community
+            </a>
+
+            <a href="#products" class="rounded-xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95 rfg-focus-ring">
+              View Products
+            </a>
+          </div>
+        </div>
+
+        <div class="relative" data-aos="zoom-in" data-aos-duration="800">
+          <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-6 sm:p-7">
+            <p class="text-sm text-gray-500">Komunitas aktif</p>
+            <p class="text-2xl font-black text-rfgPurple mt-1">RFG Snapshot</p>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-gray-100 p-4">
+                <p class="text-xs text-gray-500">Active Member</p>
+                <p id="statMember" class="text-3xl font-black text-rfgPurple mt-1">0</p>
+                <p class="text-xs text-gray-500 mt-1">mock preview</p>
+              </div>
+              <div class="rounded-2xl border border-gray-100 p-4">
+                <p class="text-xs text-gray-500">Active Admin</p>
+                <p id="statAdmin" class="text-3xl font-black text-rfgPurple mt-1">0</p>
+                <p class="text-xs text-gray-500 mt-1">mock preview</p>
+              </div>
+            </div>
+
+            <button id="btnMockUpdate"
+              class="mt-5 w-full rounded-2xl px-5 py-3 font-semibold border border-rfgPurple/20 text-rfgPurple hover:border-rfgPurple rfg-focus-ring">
+              Simulasikan Update Statistik
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div data-aos="fade-up">
+        <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Community Statistics</h2>
+        <p class="text-gray-600 mt-2">Versi preview (frontend-only). Backend menyusul.</p>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="flex items-center gap-3">
+            <div class="h-11 w-11 rounded-2xl bg-rfgOrange/10 flex items-center justify-center">
+              <span class="text-rfgOrange text-lg">👥</span>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">Active Member</p>
+              <p id="statMember2" class="text-3xl font-black text-rfgPurple">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-6" data-aos="fade-up" data-aos-delay="120">
+          <div class="flex items-center gap-3">
+            <div class="h-11 w-11 rounded-2xl bg-rfgOrange/10 flex items-center justify-center">
+              <span class="text-rfgOrange text-lg">🛡️</span>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">Active Admin</p>
+              <p id="statAdmin2" class="text-3xl font-black text-rfgPurple">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCE -->
+  <section id="about" class="py-14 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div data-aos="fade-up">
+          <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Introduce RFG</h2>
+          <p class="text-gray-600 mt-3 leading-relaxed">
+            RFG adalah ruang kolaborasi bagi gamer dan kreator. Kami menghadirkan event yang fun, visual yang rapi, dan komunitas yang saling terhubung—mulai dari Roblox & ML hingga kebutuhan konten kreatif.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-gray-100 p-4">
+              <p class="text-xs text-gray-500">Tahun Berdiri</p>
+              <p class="text-lg font-bold text-rfgInk mt-1">202X</p>
+              <p class="text-xs text-gray-500 mt-1">placeholder</p>
+            </div>
+            <div class="rounded-2xl border border-gray-100 p-4">
+              <p class="text-xs text-gray-500">Identitas</p>
+              <p class="text-lg font-bold text-rfgInk mt-1">Gaming × Creative</p>
+              <p class="text-xs text-gray-500 mt-1">Event, awards, services</p>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-rfgPurple/10 p-4">
+            <p class="text-sm font-semibold text-rfgInk">Visi</p>
+            <p class="text-sm text-gray-700 mt-1">
+              Membangun komunitas yang solid, kreatif, dan profesional untuk kolaborasi jangka panjang.
+            </p>
+          </div>
+
+          <div class="mt-3 rounded-2xl bg-rfgOrange/10 p-4">
+            <p class="text-sm font-semibold text-rfgInk">Misi</p>
+            <p class="text-sm text-gray-700 mt-1">
+              Mengadakan event berkualitas, mendukung kreator, dan menghadirkan layanan jasa yang terpercaya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO JOIN -->
+  <section id="join" class="py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div data-aos="fade-up">
+        <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">How to Join RFG</h2>
+        <p class="text-gray-600 mt-2">Flow bergabung yang simple dan jelas.</p>
+      </div>
+
+      <div class="mt-7 grid md:grid-cols-4 gap-4">
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-5" data-aos="fade-up" data-aos-delay="60">
+          <div class="h-10 w-10 rounded-2xl bg-rfgOrange text-white font-black flex items-center justify-center">1</div>
+          <p class="mt-3 font-bold">Follow sosial media RFG</p>
+          <p class="mt-2 text-sm text-gray-600">Instagram & TikTok resmi RFG.</p>
+        </div>
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-5" data-aos="fade-up" data-aos-delay="90">
+          <div class="h-10 w-10 rounded-2xl bg-rfgOrange text-white font-black flex items-center justify-center">2</div>
+          <p class="mt-3 font-bold">Ganti format nama</p>
+          <p class="mt-2 text-sm text-gray-600">Sesuai format komunitas.</p>
+        </div>
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-5" data-aos="fade-up" data-aos-delay="120">
+          <div class="h-10 w-10 rounded-2xl bg-rfgOrange text-white font-black flex items-center justify-center">3</div>
+          <p class="mt-3 font-bold">Cek persyaratan join</p>
+          <p class="mt-2 text-sm text-gray-600">Checklist join komunitas.</p>
+        </div>
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-5" data-aos="fade-up" data-aos-delay="150">
+          <div class="h-10 w-10 rounded-2xl bg-rfgOrange text-white font-black flex items-center justify-center">4</div>
+          <p class="mt-3 font-bold">Konfirmasi ke admin</p>
+          <p class="mt-2 text-sm text-gray-600">Status awal: <b>PENDING</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSYARATAN JOIN -->
+  <section id="requirements" class="py-14 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div data-aos="fade-up">
+          <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Persyaratan Join RFG</h2>
+          <p class="text-gray-600 mt-2">
+            Lengkapi syarat di bawah ini. Setelah itu, kamu bisa isi form pendaftaran dan konfirmasi ke admin.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white shadow-soft border border-gray-100 p-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="mt-1 h-6 w-6 rounded-xl bg-rfgOrange/10 text-rfgOrange flex items-center justify-center">✓</span>
+              <p class="text-sm text-gray-700">
+                Follow Instagram Reforge: <b>@reforgesociety.community</b>
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="mt-1 h-6 w-6 rounded-xl bg-rfgOrange/10 text-rfgOrange flex items-center justify-center">✓</span>
+              <p class="text-sm text-gray-700">
+                Follow TikTok Reforge: <b>@reforgesocietyy</b>
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="mt-1 h-6 w-6 rounded-xl bg-rfgOrange/10 text-rfgOrange flex items-center justify-center">✓</span>
+              <p class="text-sm text-gray-700">
+                Ganti format nama di TikTok sesuai format komunitas
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="mt-1 h-6 w-6 rounded-xl bg-rfgOrange/10 text-rfgOrange flex items-center justify-center">✓</span>
+              <p class="text-sm text-gray-700">
+                Ganti format nama di Roblox sesuai format komunitas
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="mt-1 h-6 w-6 rounded-xl bg-rfgOrange/10 text-rfgOrange flex items-center justify-center">✓</span>
+              <p class="text-sm text-gray-700">
+                Siap menunggu persetujuan admin (status awal: <b>PENDING</b>)
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl bg-rfgPurple/5 p-4 text-sm text-gray-700">
+            <b>Catatan:</b> Setelah syarat terpenuhi, silakan isi form pendaftaran agar lebih rapi dan profesional.
+          </div>
+
+          <!-- BARU: tombol ke join.html -->
+          <a
+            href="./join.html"
+            class="mt-5 inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 font-semibold bg-rfgPurple text-white shadow-soft hover:opacity-95 rfg-focus-ring"
+          >
+            Isi Form Pendaftaran Member
+          </a>
+
+          <!-- Konfirmasi Join -> WhatsApp (opsional, kalau mau tetap ada) -->
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Admin%20RFG%2C%20saya%20mau%20join%20Reforge%20Society.%0A%0ANama%3A%20____%0AUsername%20TikTok%3A%20____%0AUsername%20Roblox%3A%20____%0ASaya%20sudah%20follow%20IG%20%26%20TikTok%20serta%20ganti%20format%20nama."
+            target="_blank"
+            rel="noopener"
+            class="mt-3 inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95 rfg-focus-ring"
+          >
+            Konfirmasi Join via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+        <div data-aos="fade-up">
+          <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Event & Galeri</h2>
+          <p class="text-gray-600 mt-2">Preview galeri dengan filter kategori.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" data-aos="fade-up">
+          <button data-filter="all" class="galleryFilter rounded-xl px-4 py-2 text-sm font-semibold bg-rfgPurple text-white rfg-focus-ring">All</button>
+          <button data-filter="roblox" class="galleryFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Event Roblox</button>
+          <button data-filter="ml" class="galleryFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Event ML</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar" class="py-14 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div data-aos="fade-up">
+        <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Kalender Event & Kolaborasi</h2>
+        <p class="text-gray-600 mt-2">Read-only preview. Jumat ditandai oren.</p>
+      </div>
+
+      <div class="mt-7 rounded-3xl bg-white shadow-soft border border-gray-100 p-4 sm:p-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="inline-flex items-center gap-2 rounded-full bg-rfgPurple/10 px-4 py-2 text-sm font-semibold text-rfgPurple">
+            <span class="h-2 w-2 rounded-full bg-rfgPurple"></span> Public Calendar (Preview)
+          </div>
+          <div class="flex items-center gap-4 text-sm text-gray-600">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-3 w-3 rounded bg-rfgOrange/40"></span> Jumat (priority)
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-3 w-3 rounded bg-rfgPurple/30"></span> Event
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-3 w-3 rounded bg-gray-200"></span> Available
+            </span>
+          </div>
+        </div>
+
+        <div id="calendarEl" class="mt-4"></div>
+
+        <div class="mt-4 rounded-2xl bg-rfgOrange/10 p-4 text-sm text-gray-700">
+          <b>Catatan:</b> Kolaborasi diprioritaskan setiap hari Jumat. Jadwal lain dapat diatur melalui komunikasi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" class="py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div data-aos="fade-up">
+        <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Awards & Achievements</h2>
+        <p class="text-gray-600 mt-2">Preview card awards.</p>
+      </div>
+      <div id="awardsGrid" class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="py-14 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+        <div data-aos="fade-up">
+          <h2 class="text-2xl sm:text-3xl font-black text-rfgPurple">Produk & Layanan RFG</h2>
+          <p class="text-gray-600 mt-2">Preview katalog + filter kategori.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" data-aos="fade-up">
+          <button data-pfilter="all" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold bg-rfgOrange text-white rfg-focus-ring">All Product</button>
+          <button data-pfilter="joki_ml" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Joki ML</button>
+          <button data-pfilter="joki_ff" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Joki FF</button>
+          <button data-pfilter="editing" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Editing</button>
+          <button data-pfilter="cameramen_3d_salon" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Cameramen 3D Salon</button>
+          <button data-pfilter="kebutuhan_editing" class="productFilter rounded-xl px-4 py-2 text-sm font-semibold border border-gray-200 hover:border-rfgOrange rfg-focus-ring">Kebutuhan Editing</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="rounded-3xl bg-gradient-to-br from-rfgPurple/12 via-white to-rfgOrange/12 border border-gray-100 shadow-soft p-7 sm:p-10">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-up">
+            <h3 class="text-2xl sm:text-3xl font-black text-rfgInk">
+              Ready to grow with <span class="text-rfgPurple">RFG</span>?
+            </h3>
+            <p class="text-gray-600 mt-3">Join komunitas atau mulai kolaborasi. Review dulu tampilan ini, backend nanti.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 lg:justify-end" data-aos="fade-up" data-aos-delay="120">
+            <!-- UBAH: Join pindah halaman -->
+            <a href="./join.html" class="rounded-2xl px-5 py-3 font-semibold bg-rfgPurple text-white shadow-soft hover:opacity-95 rfg-focus-ring">
+              Join Reforge Society
+            </a>
+
+            <a href="./collab.html" class="rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95 rfg-focus-ring">
+              Start Collaboration
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div>
+          <p class="font-extrabold text-rfgInk">Reforge Society (RFG)</p>
+          <p class="text-sm text-gray-500 mt-1">Gaming & Creative Community</p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <a class="text-gray-600 hover:text-rfgPurple" href="#" aria-label="Instagram">Instagram</a>
+          <a class="text-gray-600 hover:text-rfgPurple" href="#" aria-label="TikTok">TikTok</a>
+
+          <!-- Admin Access footer (GANTI NOMOR) -->
+          <a
+            class="text-gray-600 hover:text-rfgPurple font-semibold"
+            target="_blank"
+            rel="noopener"
+            href="https://wa.me/6281234567890?text=Halo%20Admin%20RFG%2C%20saya%20mau%20akses%20admin%20dashboard%20untuk%20update%20konten.%0A%0ANama%3A%20____%0ARole%3A%20____%0AAlasan%3A%20____"
+          >
+            Admin Access
+          </a>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-500 mt-8">© <span id="yearNow"></span> Reforge Society. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- libs -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+  <!-- app -->
+  <script src="./app.js"></script>
+</body>
+</html>

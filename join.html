@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Reforge Society</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rfgPurple:'#6D28D9',
+            rfgOrange:'#F97316',
+            rfgInk:'#111827'
+          },
+          boxShadow:{ soft:'0 10px 30px rgba(17,24,39,.08)' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-white text-rfgInk">
+  <div class="max-w-2xl mx-auto px-4 py-12">
+
+    <a href="./index.html#top" class="text-sm text-gray-600 hover:text-rfgPurple">
+      ← Back to Landing
+    </a>
+
+    <h1 class="mt-5 text-3xl font-black text-rfgPurple">Join Reforge Society</h1>
+    <p class="mt-2 text-gray-600">
+      Pilih admin penerima pendaftaran dulu, lalu isi form. Setelah submit, otomatis diarahkan ke WhatsApp admin.
+    </p>
+
+    <!-- =========================
+         STEP 1: PILIH ADMIN
+    ========================== -->
+    <section id="stepAdmin" class="mt-8">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-lg font-black text-rfgInk">1) Pilih Admin</h2>
+        <span class="text-xs font-semibold rounded-full px-3 py-1 bg-rfgOrange/10 text-rfgOrange">
+          Step 1 / 2
+        </span>
+      </div>
+
+      <div class="mt-4 grid sm:grid-cols-2 gap-4">
+
+        <!-- CARD ADMIN 1 -->
+<div class="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur p-6 shadow-soft
+            hover:bg-white/10 hover:border-white/15 transition-all duration-300
+            hover:-translate-y-1 hover:shadow-[0_18px_60px_rgba(0,0,0,0.35)]">
+
+  <div class="flex items-center gap-4">
+    <!-- FOTO BESAR -->
+    <div class="relative">
+      <div class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-rfgPurple/60 to-rfgOrange/60 blur opacity-40
+                  group-hover:opacity-70 transition-opacity duration-300"></div>
+
+      <img
+        src="./assets/admin1.jpeg"
+        alt="Admin 1"
+        class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border border-white/15
+               shadow-[0_12px_30px_rgba(0,0,0,0.35)]
+               group-hover:scale-[1.03] transition-transform duration-300"
+      />
+    </div>
+
+    <div class="min-w-0">
+      <p class="text-xs text-gray-400">Admin Penerima</p>
+      <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">Admin 1</h3>
+      <p class="text-sm text-gray-300 mt-1">Klik untuk pilih</p>
+    </div>
+  </div>
+
+  <div class="mt-5 rounded-2xl bg-white/5 border border-white/10 p-4 text-gray-200">
+    Respon cepat & cocok untuk kamu yang ingin tanya dulu sebelum join.
+  </div>
+
+  <div class="mt-5 flex items-center justify-between text-sm">
+    <span class="text-gray-400">WhatsApp</span>
+    <span class="font-semibold text-rfgPurple">+62 851••• 6483</span>
+  </div>
+
+  <button
+    type="button"
+    class="adminPick mt-5 w-full rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white
+           shadow-soft hover:opacity-95 active:scale-[0.99] transition"
+    data-admin="admin1"
+  >
+    Pilih Admin 1
+  </button>
+</div>
+
+<!-- CARD ADMIN 2 -->
+<div class="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur p-6 shadow-soft
+            hover:bg-white/10 hover:border-white/15 transition-all duration-300
+            hover:-translate-y-1 hover:shadow-[0_18px_60px_rgba(0,0,0,0.35)]">
+
+  <div class="flex items-center gap-4">
+    <!-- FOTO BESAR -->
+    <div class="relative">
+      <div class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-rfgPurple/60 to-rfgOrange/60 blur opacity-40
+                  group-hover:opacity-70 transition-opacity duration-300"></div>
+
+      <img
+        src="./assets/admin2.jpeg"
+        alt="Admin 2"
+        class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border border-white/15
+               shadow-[0_12px_30px_rgba(0,0,0,0.35)]
+               group-hover:scale-[1.03] transition-transform duration-300"
+      />
+    </div>
+
+    <div class="min-w-0">
+      <p class="text-xs text-gray-400">Admin Penerima</p>
+      <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">Admin 2</h3>
+      <p class="text-sm text-gray-300 mt-1">Klik untuk pilih</p>
+    </div>
+  </div>
+
+  <div class="mt-5 rounded-2xl bg-white/5 border border-white/10 p-4 text-gray-200">
+    Cocok untuk kamu yang fokus join & langsung diproses.
+  </div>
+
+  <div class="mt-5 flex items-center justify-between text-sm">
+    <span class="text-gray-400">WhatsApp</span>
+    <span class="font-semibold text-rfgPurple">+62 812••• 7890</span>
+  </div>
+
+  <button
+    type="button"
+    class="adminPick mt-5 w-full rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white
+           shadow-soft hover:opacity-95 active:scale-[0.99] transition"
+    data-admin="admin2"
+  >
+    Pilih Admin 2
+  </button>
+</div>
+
+
+      <!-- pilihan admin tersimpan -->
+      <div id="pickedBox" class="hidden mt-5 rounded-3xl border border-rfgPurple/20 bg-rfgPurple/5 p-5">
+        <p class="text-sm text-gray-600">Admin terpilih</p>
+        <p class="mt-1 text-lg font-black text-rfgInk">
+          <span id="pickedName">—</span>
+          <span class="text-sm font-semibold text-gray-500">•</span>
+          <span class="text-sm font-semibold text-rfgPurple" id="pickedWa">—</span>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="#stepForm"
+             id="btnContinue"
+             class="inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95">
+            Lanjut Isi Form →
+          </a>
+          <button type="button"
+            id="btnReset"
+            class="inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold border border-gray-200 hover:border-rfgPurple text-gray-700">
+            Ganti Admin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         STEP 2: FORM (muncul setelah pilih admin)
+    ========================== -->
+    <section id="stepForm" class="mt-10 hidden">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-lg font-black text-rfgInk">2) Isi Form Pendaftaran</h2>
+        <span class="text-xs font-semibold rounded-full px-3 py-1 bg-rfgOrange/10 text-rfgOrange">
+          Step 2 / 2
+        </span>
+      </div>
+
+      <div class="mt-4 rounded-3xl bg-white shadow-soft border border-gray-100 p-6">
+        <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4">
+          <p class="text-xs text-gray-500">Dikirim ke</p>
+          <p class="font-black text-rfgInk" id="sendToAdmin">—</p>
+          <p class="text-sm font-semibold text-rfgPurple" id="sendToWa">—</p>
+        </div>
+
+        <form id="joinForm" class="mt-5 space-y-4">
+          <div>
+            <label class="text-sm font-semibold">Nama Lengkap</label>
+            <input id="fullName" required
+              class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple focus:outline-none">
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Nomor WhatsApp</label>
+            <input id="waNumber" required placeholder="08xxxxxxxxxx"
+              class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple focus:outline-none">
+            <p class="text-xs text-gray-500 mt-1">
+              Nomor ini hanya dipakai untuk komunikasi admin. Jangan isi nomor orang lain.
+            </p>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Username TikTok</label>
+            <input id="tiktok" required
+              class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple focus:outline-none">
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Username Roblox</label>
+            <input id="roblox" required
+              class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 focus:border-rfgPurple focus:outline-none">
+          </div>
+
+          <button
+            class="w-full rounded-2xl px-5 py-3 font-semibold bg-rfgOrange text-white shadow-soft hover:opacity-95">
+            Kirim Pendaftaran (WhatsApp)
+          </button>
+
+          <p id="successMsg"
+             class="hidden rounded-2xl bg-green-50 border border-green-200 p-4 text-sm text-green-800">
+            Siap! Kamu akan diarahkan ke WhatsApp admin terpilih.
+          </p>
+
+          <div class="pt-1">
+            <button type="button" id="backToAdmin"
+              class="text-sm text-gray-600 hover:text-rfgPurple">
+              ← Kembali pilih admin
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+  // ===============================
+  //  ADMIN CONFIG (2 admin)
+  //  format: "628xxxxxxxxxxx" (tanpa +)
+  // ===============================
+  const ADMINS = {
+    admin1: { name: "Admin 1", wa: "6285161456483" }, // ganti
+    admin2: { name: "Admin 2", wa: "6281234567890" }  // ganti
+  };
+
+  let selectedAdminKey = null;
+
+  function maskWA(wa){
+    const s = String(wa || "");
+    if (s.length < 8) return "+62xxxx";
+    const last4 = s.slice(-4);
+    // ambil setelah "62" biar terlihat kayak 851 / 812 dst
+    const after62 = s.startsWith("62") ? s.slice(2) : s;
+    const mid3 = after62.slice(0, 3);
+    return `+62 ${mid3}•••${last4}`;
+  }
+
+  function toWhatsApp(phoneNumber, message) {
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener");
+  }
+
+  function normalizeUserWA(input) {
+    const raw = String(input || "").trim().replace(/\s+/g, "");
+    if (raw.startsWith("0")) return "62" + raw.slice(1);
+    if (raw.startsWith("+")) return raw.replace("+", "");
+    return raw;
+  }
+
+  const stepFormEl = document.getElementById("stepForm");
+  const pickedBox = document.getElementById("pickedBox");
+  const pickedName = document.getElementById("pickedName");
+  const pickedWa = document.getElementById("pickedWa");
+  const sendToAdmin = document.getElementById("sendToAdmin");
+  const sendToWa = document.getElementById("sendToWa");
+
+  // ========== PILIH ADMIN (klik tombol Pilih Admin) ==========
+  document.querySelectorAll(".adminPick").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-admin");
+      if (!ADMINS[key]) return;
+
+      selectedAdminKey = key;
+      const admin = ADMINS[key];
+
+      // tampilkan box pilihan
+      pickedName.textContent = admin.name;
+      pickedWa.textContent = maskWA(admin.wa);
+      pickedBox.classList.remove("hidden");
+
+      // tampilkan step form + isi header "dikirim ke"
+      sendToAdmin.textContent = admin.name;
+      sendToWa.textContent = maskWA(admin.wa);
+      stepFormEl.classList.remove("hidden");
+
+      // scroll halus ke form
+      setTimeout(() => {
+        stepFormEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    });
+  });
+
+  // ========== GANTI ADMIN ==========
+  document.getElementById("btnReset").addEventListener("click", () => {
+    selectedAdminKey = null;
+    pickedBox.classList.add("hidden");
+    stepFormEl.classList.add("hidden");
+    document.getElementById("stepAdmin").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ========== KEMBALI PILIH ADMIN dari form ==========
+  document.getElementById("backToAdmin").addEventListener("click", () => {
+    document.getElementById("stepAdmin").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ========== SUBMIT FORM ==========
+  document.getElementById("joinForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!selectedAdminKey || !ADMINS[selectedAdminKey]) {
+      document.getElementById("stepAdmin").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const admin = ADMINS[selectedAdminKey];
+
+    const name = document.getElementById("fullName").value.trim();
+    const wa = normalizeUserWA(document.getElementById("waNumber").value);
+    const tiktok = document.getElementById("tiktok").value.trim();
+    const roblox = document.getElementById("roblox").value.trim();
+
+    // SIMULASI TAMBAH MEMBER
+    const count = Number(localStorage.getItem("rfg_join_count") || 0) + 1;
+    localStorage.setItem("rfg_join_count", count);
+
+    const msg =
+`Halo ${admin.name}, saya mau daftar join Reforge Society (RFG).
+
+Nama: ${name}
+No WA: ${wa}
+Username TikTok: ${tiktok}
+Username Roblox: ${roblox}
+
+Saya sudah memenuhi persyaratan join (follow IG/TikTok + format nama).`;
+
+    document.getElementById("successMsg").classList.remove("hidden");
+    toWhatsApp(admin.wa, msg);
+
+    setTimeout(() => {
+      window.location.href = "./index.html#requirements";
+    }, 1200);
+  });
+</script>
+</body>
+</html>
